@@ -6,7 +6,10 @@ scarica i file firmati. PIN e OTP non passano mai dai tuoi server. Non dipende d
 
 ## Cosa fa
 
-- crea il processo (`createProcess`, sempre asincrono), carica uno o più file, lo assegna a chi deve firmare e ne dà il link;
+- crea il processo (`createProcess`), carica uno o più file, lo assegna a chi deve firmare e ne dà il link;
+- con `prepara()` crea un processo **non asincrono** (`new RichiestaProcesso(..., asincrono: false)`) e ci carica i file, senza
+  assegnarlo né chiedere il link: serve a far firmare la persona dentro la tua pagina con l'SDK JavaScript di Cineca
+  (`<URL di U-Sign>/sdk/api-client-lib.js`), dove PIN e OTP si scrivono in un riquadro servito da Cineca e non passano dai tuoi server;
 - legge lo stato di uno o più processi, riportandolo a pochi valori (`IN_CORSO`, `FIRMATO`, `RIFIUTATO`, `SCADUTO`, `ELIMINATO`,
   `SCONOSCIUTO`) e conservando quello ricevuto e i motivi dei rifiuti;
 - elenca i file del processo e scarica quelli firmati;
@@ -15,7 +18,8 @@ scarica i file firmati. PIN e OTP non passano mai dai tuoi server. Non dipende d
 
 ## Cosa NON fa
 
-- la **firma sincrona** (`sendOtp`, `signProcess`, la libreria JavaScript di U-Sign): PIN e OTP passerebbero dalla tua applicazione;
+- la **firma sincrona lato server** (`sendOtp`, `signProcess`): PIN e OTP passerebbero dalla tua applicazione. Per firmare
+  dentro la tua pagina usa `prepara()` e l'SDK JavaScript di Cineca (vedi sopra);
 - il **libro firma** (`createMultiProcess`);
 - le notifiche su **AppIO**;
 - la **FEA** (firma elettronica avanzata);
